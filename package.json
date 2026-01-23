@@ -10,9 +10,9 @@
     "fb:test:coverage": "vitest run --coverage",
     "fb:bench": "vitest bench",
     "fb:typedoc": "typedoc --options typedoc.json --tsconfig tsconfig.json",
-    "fb:prod": "node fabrique/actions/cli/build-and-publish.cli.js --mode prod",
+    "fb:prod": "node --env-file='.env' fabrique/actions/cli/build-and-publish.cli.js --mode prod",
     "fb:dev": "node fabrique/actions/cli/build-and-publish.cli.js --mode dev",
-    "fb:rc": "node fabrique/actions/cli/build-and-publish.cli.js --mode rc",
+    "fb:rc": "node --env-file='.env' fabrique/actions/cli/build-and-publish.cli.js --mode rc",
     "fb:node:dev": "node --experimental-strip-types --watch src/main.ts",
     "fb:node:dev:inspect": "node --experimental-strip-types --watch --inspect src/main.ts"
   },
@@ -26,17 +26,23 @@
     "url": "git+https://github.com/thingmate/time-series-server.git"
   },
   "devDependencies": {
-    "@types/node": "^25.0.3",
-    "@vitest/coverage-istanbul": "^4.0.16",
-    "prettier": "^3.7.4",
+    "@types/node": "^25.0.10",
+    "@vitest/coverage-istanbul": "^4.0.18",
+    "prettier": "^3.8.1",
     "prettier-plugin-organize-imports": "^4.3.0",
-    "typedoc": "^0.28.15",
+    "typedoc": "^0.28.16",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.16"
+    "vitest": "^4.0.18"
   },
   "packageManager": "yarn@4.12.0",
+  "dependencies": {
+    "@hono/standard-validator": "^0.2.1",
+    "@thingmate/time-series": "^0.1.1",
+    "hono": "^4.11.4",
+    "zod": "^4.3.5"
+  },
   "fabrique": {
-    "version": "1.1.0",
+    "version": "1.1.3",
     "type": "lib"
   }
 }
